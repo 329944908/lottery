@@ -89,11 +89,4 @@ class Index extends Controller
 	    unset($proArr);
 	    return $data;
 	}
-	public function a(){
-		$trophy = model('trophy');
-		// 查询单个数据
-		$data = $trophy->select()->toArray();
-		var_dump($data);
-	}
-
 }

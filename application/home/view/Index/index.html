@@ -20,8 +20,8 @@
             &nbsp&nbsp&nbsp&nbsp<a href="{:url('/home/User/logout')}">注销</a>
                     <p>剩余抽奖次数：<?php echo $times;?></p>
                             <br>
-        <a href="/home/User/recharge?id=<?php echo $user_data['id']?>">充值中心</a>
-                <a href="/home/Order/lists?id=<?php echo $user_data['id']?>">我的奖品</a>
+        <a href="/home/User/recharge">充值中心</a>
+                <a href="/home/Order/lists">我的奖品</a>
         <?php }else{ ?>
         <a href="{:url('/home/User/login')}">登录</a>&nbsp&nbsp&nbsp&nbsp<a href="{:url('/home/User/reg')}">注册</a>
         <?php } ?>
@@ -55,7 +55,7 @@
                 </div>
             </div>
         </div>
-        <script type="text/javascript" src="http://www.sucaihuo.com/Public/js/other/jquery.js"></script> 
+        <script type="text/javascript" src="https://cdn.bootcdn.net/ajax/libs/jquery/1.12.4/jquery.min.js"></script> 
         <script type="text/javascript">
             var lottery = {
                 index: 0, //当前转动到哪个位置，起点位置

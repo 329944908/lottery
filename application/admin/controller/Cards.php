@@ -1,13 +1,16 @@
 <?php
 namespace app\admin\controller;
-use think\Controller;
-class Cards extends Controller
+class Cards extends Base
 {
 	public function add(){
 		return $this->fetch();
 	}
 	public function doAdd(){
-		$num = $_POST['num'];
+		$num = isset($_POST['num']) ? intval($_POST['num']) : 0;
+		if ($num <= 0 || $num > 1000) {
+			$this->error('请输入有效的生成数量(1-1000)', '/admin/Cards/add');
+			return;
+		}
 		$data =array();
 		for ($i=0; $i <$num ; $i++) {
 			$cards =array(
@@ -23,7 +26,7 @@ class Cards extends Controller
 		if($res){
 			$this->success('卡密生成成功','/admin/Cards/lists');
 		}else{
-
+			$this->error('卡密生成失败','/admin/Cards/lists');
 		}
 	}
 	public function lists(){

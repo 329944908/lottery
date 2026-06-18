@@ -4,8 +4,12 @@ use think\Controller;
 class Order extends Controller
 {
 	public function lists(){
-		$order =model('order');
-		$user_id = $_GET['id'];
+		if (!isset($_SESSION['me'])) {
+			$this->error('请先登录', '/home/User/login');
+			return;
+		}
+		$user_id = intval($_SESSION['me']['id']);
+		$order = model('order');
 		$data = $order->where(array('user_id'=>$user_id))->select()->toArray();
 		if($data){
 			foreach ($data as $key => $value) {
