@@ -1,8 +1,6 @@
 <?php
 namespace app\admin\controller;
-use think\Controller;
-use think\Db;
-class Order extends Controller
+class Order extends Base
 {
 	public function lists(){
     	$order = model('order');
@@ -17,7 +15,11 @@ class Order extends Controller
 		return $this->fetch();
     }
     public function send(){
-    	$order_id = $_GET['id'];
+    	$order_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
+    	if ($order_id <= 0) {
+    		$this->error('无效的订单ID', '/admin/Order/lists');
+    		return;
+    	}
     	$order = model('order');
     	$res = $order->where(array('id'=>$order_id))->setField('status', 1);
     	if($res){
