@@ -1,7 +1,8 @@
 <?php
 namespace app\admin\controller;
-use think\Controller;
-class User extends Controller
+use app\common\controller\BaseController;
+
+class User extends BaseController
 {
     public function index()
     {

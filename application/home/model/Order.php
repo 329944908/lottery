@@ -1,12 +1,7 @@
 <?php
 namespace app\home\model;
-use think\Model;
+use app\common\model\Order as CommonOrder;
 
-class Order extends Model
+class Order extends CommonOrder
 {
-	 protected $resultSetType = 'collection';
-	 public function trophy()
-    {
-        return $this->belongsTo('Trophy','id')->field('trophy_name');
-    }
 }
