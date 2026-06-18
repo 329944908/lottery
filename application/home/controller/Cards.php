@@ -1,6 +1,7 @@
 <?php
 namespace app\home\controller;
-use think\Controller;
-class Cards extends Controller
+use app\common\controller\BaseController;
+
+class Cards extends BaseController
 {
 }

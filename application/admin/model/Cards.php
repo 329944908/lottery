@@ -1,7 +1,7 @@
 <?php
 namespace app\admin\model;
-use think\Model;
-class Cards extends Model
+use app\common\model\Cards as CommonCards;
+
+class Cards extends CommonCards
 {
-	protected $resultSetType = 'collection';
 }

@@ -1,8 +1,7 @@
 <?php
 namespace app\home\model;
-use think\Model;
+use app\common\model\Trophy as CommonTrophy;
 
-class Trophy extends Model
+class Trophy extends CommonTrophy
 {
-	 protected $resultSetType = 'collection';
 }
